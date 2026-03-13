@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shipment Details</title>
+</head>
+
+<body style="font-family:Arial;text-align:center;margin-top:80px;">
+
+<h2>Shipment Details</h2>
+
+<div id="shipmentInfo"></div>
+
+<script>
+
+const shipments = {
+
+"MSC-TRJP-829154":{
+status:"In Transit to Japan",
+origin:"Istanbul, Turkey",
+destination:"Tokyo, Japan",
+delivery:"13 March 2026"
+},
+
+"MSC-USNY-772901":{
+status:"Delivered",
+origin:"New York, USA",
+destination:"London, UK",
+delivery:"10 March 2026"
+}
+
+};
+
+const params = new URLSearchParams(window.location.search);
+
+const code = params.get("code");
+
+const result = document.getElementById("shipmentInfo");
+
+if(shipments[code]){
+
+const s = shipments[code];
+
+result.innerHTML = `
+<h3>Tracking Number: ${code}</h3>
+<p>Status: ${s.status}</p>
+<p>Origin: ${s.origin}</p>
+<p>Destination: ${s.destination}</p>
+<p>Estimated Delivery: ${s.delivery}</p>
+`;
+
+}else{
+
+result.innerHTML = "Tracking number not found";
+
+}
+
+</script>
+
+</body>
+</html>

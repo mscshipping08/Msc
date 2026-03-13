@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MSC Tracking</title>
+</head>
+
+<body style="font-family:Arial;text-align:center;margin-top:100px;">
+
+<h2>Mediterranean Shipping Company</h2>
+
+<p>Enter your tracking number</p>
+
+<input id="trackingInput" placeholder="MSC-TRJP-829154">
+
+<br><br>
+
+<button onclick="trackShipment()">Track</button>
+
+<script>
+
+function trackShipment(){
+
+const number =
+document.getElementById("trackingInput").value.trim().toUpperCase();
+
+if(number){
+
+window.location.href = "tracking.html?code=" + number;
+
+}else{
+
+alert("Enter tracking number");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
